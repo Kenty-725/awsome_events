@@ -3,7 +3,7 @@
 h1.mt-2 イベント作成
 
 = form_with(model: @event, class: "form-horizontal") do |f|
-  = render "errors", object: f.object
+  = render "shared/errors", object: f.object
 
   .form-group
     = f.label :name
