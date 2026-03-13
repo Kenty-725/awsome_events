@@ -2,7 +2,7 @@
   h4.modal-title#dialogHeader 参加コメント
   button.btn-close type="button" data-bs-dismiss="modal" aria-label="Close"
 
-= form_with(model: @event.tickets.build, url: event_tickets_path(@event)) do |f|
+= form_with(model: (@ticket || @event.tickets.build), url: event_tickets_path(@event)) do |f|
   = render "shared/errors", object: f.object
   .modal-body
     #createTicketErrors

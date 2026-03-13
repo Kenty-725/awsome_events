@@ -21,14 +21,19 @@ h1.mt-3.mb-3 = @event.name
       h5.card-header 主催者
       .card-body
         p.card-text
-          = link_to "https://github.com/#{@event.owner.name}", class: "card-link" do
-            = image_tag @event.owner.image_url, width: 50, height: 50
-            = "@#{@event.owner.name}"
+          - if @event.owner
+            = link_to "https://github.com/#{@event.owner.name}", class: "card-link" do
+              = image_tag @event.owner.image_url, width: 50, height: 50
+              = "@#{@event.owner.name}"
+          - else
+            | 退会済みユーザー
   .col-4
     - if @event.created_by?(current_user)
-      = link_to "イベントを編集する" , edit_event_path(@event), class: "btn btn-info btn-lg w-100 mb-2"
+      = button_to "イベントを編集する" , edit_event_path(@event), class: "btn btn-info btn-lg w-100 mb-2"
       = link_to "イベントを削除する" , event_path(@event), class: "btn btn-danger btn-lg w-100 mb-2", data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" }
-    - if logged_in?
+    - if @ticket
+      = button_to "参加をキャンセルする", event_ticket_path(@event, @ticket), class: "btn btn-warning btn-lg w-100", method: :delete
+    - elsif logged_in?
       button.btn.btn-primary.btn-lg.w-100 type="button" data-bs-toggle="modal" data-bs-target="#createTicket"
           | 参加する
 
@@ -46,7 +51,10 @@ h1.mt-3.mb-3 = @event.name
       ul.list-group.list-group-flush 
         - @tickets.each do |ticket|
           li.list-group-item 
-            = link_to(url_for_github(ticket.user), class: "card-link") do 
-              = image_tag ticket.user.image_url, width: 20, height: 20
-              = "@#{ticket.user.name}"
-            = ticket.comment
+            - if ticket.user
+              = link_to(url_for_github(ticket.user), class: "card-link") do 
+                = image_tag ticket.user.image_url, width: 20, height: 20
+                = "@#{ticket.user.name}"
+              = ticket.comment
+            - else 
+              | 退会済みユーザー

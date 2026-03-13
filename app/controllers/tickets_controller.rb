@@ -18,4 +18,11 @@ class TicketsController < ApplicationController
       end
     end
   end
+
+  def destroy
+    ticket = current_user.tickets.find_by!(event: params[:event_id])
+    ticket.destroy!
+
+    redirect_to event_path(params[:event_id]), notice: "このイベントの参加をキャンセルしました"
+  end
 end
