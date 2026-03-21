@@ -113,6 +113,15 @@ GEM
     dotenv (3.2.0)
     drb (2.2.3)
     ed25519 (1.4.0)
+    elastic-transport (8.4.1)
+      faraday (< 3)
+      multi_json
+    elasticsearch (9.3.0)
+      elastic-transport (~> 8.3)
+      elasticsearch-api (= 9.3.0)
+    elasticsearch-api (9.3.0)
+      base64
+      multi_json
     erb (6.0.2)
     erubi (1.13.1)
     et-orbi (1.4.0)
@@ -210,6 +219,7 @@ GEM
     mini_mime (1.1.5)
     minitest (5.27.0)
     msgpack (1.8.0)
+    multi_json (1.19.1)
     multi_xml (0.8.1)
       bigdecimal (>= 3.1, < 5)
     net-http (0.9.1)
@@ -375,6 +385,8 @@ GEM
       ffi (~> 1.12)
       logger
     rubyzip (3.2.2)
+    searchkick (6.1.0)
+      activemodel (>= 7.2)
     securerandom (0.4.1)
     selenium-webdriver (4.41.0)
       base64 (~> 0.2)
@@ -471,6 +483,7 @@ DEPENDENCIES
   brakeman
   capybara
   debug
+  elasticsearch
   factory_bot_rails
   image_processing (~> 1.2)
   importmap-rails
@@ -486,6 +499,7 @@ DEPENDENCIES
   rails (~> 8.0.4)
   rails-i18n
   rubocop-rails-omakase
+  searchkick
   selenium-webdriver
   slim-rails
   solid_cache

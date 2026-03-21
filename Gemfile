@@ -46,6 +46,8 @@ gem "rails-i18n"
 gem "active_storage_validations"
 gem "kaminari"
 gem "bootstrap5-kaminari-views"
+gem "searchkick"
+gem "elasticsearch"
 
 
 group :development, :test do
