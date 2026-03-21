@@ -27,4 +27,16 @@ h1.mt-2 イベント情報編集
     = f.label :content
     = f.text_area :content, class: "form-control", rows: 10
 
+  .form-group 
+    = f.label :image
+    - if @event.image.attached? && @event.image.blob&.persisted?
+      = image_tag(@event.image.variant(resize_to_fit: [200, 200]), class: "img-thumbnail d-block mb-3")
+    div 
+      = f.file_field :image, class: "form-control-file"
+    - if @event.image.attached? && @event.image.blob&.persisted?
+      .checkbox 
+        label
+        = f.check_box :remove_image
+        | 画像を削除する
+
   = f.submit class: "btn btn-primary"

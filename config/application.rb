@@ -35,6 +35,7 @@ module AwaomeEvents
     #
     config.time_zone = "Asia/Tokyo"
     config.i18n.default_locale = :ja
+    config.active_storage.variant_processor = :vips
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end
