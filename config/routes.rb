@@ -1,12 +1,12 @@
 Rails.application.routes.draw do
-  resources :events do
-    resources :tickets
+  resources :events, only: %i[new create show edit update destory]  do
+    resources :tickets, only: %i[new create destory]
   end
   root "welcome#index"
   get "auth/:provider/callback" => "sessions#create"
   delete "/logout" => "sessions#destroy"
 
-  resources :retirements
+  resources :retirements, only:  %i[new create]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
