@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
-  resources :events, only: %i[new create show edit update destory]  do
-    resources :tickets, only: %i[new create destory]
+  resources :events, only: %i[new create show edit update destroy]  do
+    resources :tickets, only: %i[new create destroy]
   end
   root "welcome#index"
   get "auth/:provider/callback" => "sessions#create"
